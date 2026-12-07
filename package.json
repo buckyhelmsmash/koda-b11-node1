@@ -5,7 +5,8 @@
   "description": "A Task implementation program from Koda Tech Academy Training, on usage of NodeJS API fto writing  file",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "lint": "npx eslint",
+    "lint:fix": "npx eslint --fix"
   },
   "repository": {
     "type": "git",
@@ -19,5 +20,10 @@
   "bugs": {
     "url": "https://github.com/buckyhelmsmash/koda-b11-node1/issues"
   },
-  "homepage": "https://github.com/buckyhelmsmash/koda-b11-node1#readme"
+  "homepage": "https://github.com/buckyhelmsmash/koda-b11-node1#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
 }
