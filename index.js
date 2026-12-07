@@ -1,4 +1,5 @@
-import { writeFile } from "node:fs/promises"
+import { mkdir, writeFile } from "node:fs/promises"
+import { join } from "node:path"
 
 const blueOctoberSongs = [
   {
@@ -168,14 +169,19 @@ const randomDelay = (min = 200, max = 800) => {
 }
 
 for (const song of [...blueOctoberSongs, ...imagineDragonsSongs, ...ofMonstersAndMenSongs].toSorted((a, b) => a.releaseYear - b.releaseYear)) {
+
+  const dir = song.artist
   const name = fileName(song)
+  const filePath = join(dir, name)
+
   try {
-    process.stdout.write(`⏳ Writing Song: ${name}...`)
+    process.stdout.write(`⏳ Writing Song: ${filePath}...`)
     await randomDelay(200, 800)
-    await writeFile(name, buildFileContents(song))
-    process.stdout.write(`\r\x1b[2K ✅ Writing Song: ${name} Success\n`)
+    await mkdir(dir, { recursive: true })
+    await writeFile(filePath, buildFileContents(song))
+    process.stdout.write(`\r\x1b[2K ✅ Writing Song: ${filePath} Success\n`)
   } catch (error) {
-    process.stdout.write(`\r\x1b[2K ❌ Writing Song: ${name} Failed\n`)
+    process.stdout.write(`\r\x1b[2K ❌ Writing Song: ${filePath} Failed\n`)
     console.error(error)
   }
 }
