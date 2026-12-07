@@ -1,0 +1,22 @@
+{
+  "name": "koda-b11-node1",
+  "version": "0.0.1",
+  "description": "A Task implementation program from Koda Tech Academy Training, on usage of NodeJS API",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buckyhelmsmash/koda-b11-node1.git"
+  },
+  "keywords": [
+    "KodaAcademy"
+  ],
+  "author": "buckyhelmsmash",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/buckyhelmsmash/koda-b11-node1/issues"
+  },
+  "homepage": "https://github.com/buckyhelmsmash/koda-b11-node1#readme"
+}
