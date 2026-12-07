@@ -151,21 +151,17 @@ const formatDuration = (seconds) => {
   return `${mins}:${secs}`;
 };
 
-const fileName = ({ releaseYear, artist, title, durationSeconds, album }) =>
-  `(${releaseYear}) `
-    .concat(`${artist} - ${title} `)
-    .concat(`(${formatDuration(durationSeconds)}) `)
-    .concat(`[${album}].mp3`);
+const fileName = (song) =>
+  `(${song.releaseYear}) `
+    .concat(`${song.artist} - ${song.title} `)
+    .concat(`(${formatDuration(song.durationSeconds)}) `)
+    .concat(`[${song.album}].mp3`);
 
-const buildFileContents = (song) => {
-  return [
-    `${song.artist} - ${song.title}`,
-    `Album:     ${song.album} (${song.releaseYear})`,
-    `Duration:  ${formatDuration(song.durationSeconds)}`,
-    `Genres:    ${song.genres.join(", ")}`,
-    ``,
-  ].join("\n");
-};
+const buildFileContents = (song) =>
+  `${song.artist} - ${song.title}
+Album:     ${song.album} (${song.releaseYear})
+Duration:  ${formatDuration(song.durationSeconds)}
+Genres:    ${song.genres.join(", ")}`;
 
 const randomDelay = (min = 200, max = 800) => {
   const ms = Math.floor(Math.random() * (max - min + 1)) + min;
