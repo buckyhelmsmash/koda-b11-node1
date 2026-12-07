@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises"
 
 const blueOctoberSongs = [
   {
+    artist: "Blue October",
     title: "Hate Me",
     album: "Foiled",
     releaseYear: 2006,
@@ -10,6 +11,7 @@ const blueOctoberSongs = [
     genres: ["Alternative Rock", "Post-Grunge"]
   },
   {
+    artist: "Blue October",
     title: "Into the Ocean",
     album: "Foiled",
     releaseYear: 2006,
@@ -18,6 +20,7 @@ const blueOctoberSongs = [
     genres: ["Alternative Rock", "Pop Rock"]
   },
   {
+    artist: "Blue October",
     title: "Calling You",
     album: "History for Sale",
     releaseYear: 2003,
@@ -26,6 +29,7 @@ const blueOctoberSongs = [
     genres: ["Alternative Rock", "Pop Rock"]
   },
   {
+    artist: "Blue October",
     title: "I Hope You're Happy",
     album: "I Hope You're Happy",
     releaseYear: 2018,
@@ -34,92 +38,109 @@ const blueOctoberSongs = [
     genres: ["Alternative Rock", "Synth-Pop"]
   },
   {
+    artist: "Blue October",
     title: "Home",
     album: "Home",
     releaseYear: 2016,
     durationSeconds: 247,
     isSingle: true,
     genres: ["Alternative Rock", "Pop Rock"]
-  },
+  }
+];
+
+const imagineDragonsSongs = [
   {
-    title: "Fear",
-    album: "Sway",
-    releaseYear: 2013,
-    durationSeconds: 327,
-    isSingle: true,
-    genres: ["Alternative Rock"]
-  },
-  {
-    title: "Say It",
-    album: "Approaching Normal",
-    releaseYear: 2009,
-    durationSeconds: 217,
-    isSingle: true,
-    genres: ["Alternative Rock", "Pop Rock"]
-  },
-  {
-    title: "Dirt Room",
-    album: "Approaching Normal",
-    releaseYear: 2009,
-    durationSeconds: 204,
-    isSingle: true,
-    genres: ["Alternative Rock", "Hard Rock"]
-  },
-  {
-    title: "Jump Rope",
-    album: "Approaching Normal",
-    releaseYear: 2009,
-    durationSeconds: 201,
-    isSingle: true,
-    genres: ["Alternative Rock", "Pop Rock"]
-  },
-  {
-    title: "18th Floor Balcony",
-    album: "Foiled",
-    releaseYear: 2006,
-    durationSeconds: 272,
-    isSingle: false,
-    genres: ["Alternative Rock", "Acoustic Rock"]
-  },
-  {
-    title: "She's My Ride Home",
-    album: "Foiled",
-    releaseYear: 2006,
-    durationSeconds: 281,
-    isSingle: true,
-    genres: ["Alternative Rock"]
-  },
-  {
-    title: "X Amount of Words",
-    album: "Foiled",
-    releaseYear: 2006,
-    durationSeconds: 254,
+    artist: "Imagine Dragons",
+    title: "Radioactive",
+    album: "Night Visions",
+    releaseYear: 2012,
+    durationSeconds: 186,
     isSingle: true,
     genres: ["Alternative Rock", "Electronic Rock"]
   },
   {
-    title: "Congratulations",
-    album: "Foiled",
-    releaseYear: 2006,
-    durationSeconds: 241,
-    isSingle: false,
-    genres: ["Alternative Rock"]
-  },
-  {
-    title: "You Make Me Smile",
-    album: "Foiled",
-    releaseYear: 2006,
-    durationSeconds: 261,
-    isSingle: false,
+    artist: "Imagine Dragons",
+    title: "Demons",
+    album: "Night Visions",
+    releaseYear: 2012,
+    durationSeconds: 177,
+    isSingle: true,
     genres: ["Alternative Rock", "Pop Rock"]
   },
   {
-    title: "Sway",
-    album: "Sway",
-    releaseYear: 2013,
-    durationSeconds: 270,
+    artist: "Imagine Dragons",
+    title: "Believer",
+    album: "Evolve",
+    releaseYear: 2017,
+    durationSeconds: 204,
     isSingle: true,
-    genres: ["Alternative Rock", "Ambient Rock"]
+    genres: ["Pop Rock", "Arena Rock"]
+  },
+  {
+    artist: "Imagine Dragons",
+    title: "Thunder",
+    album: "Evolve",
+    releaseYear: 2017,
+    durationSeconds: 187,
+    isSingle: true,
+    genres: ["Electropop", "Pop Rock"]
+  },
+  {
+    artist: "Imagine Dragons",
+    title: "It's Time",
+    album: "Night Visions",
+    releaseYear: 2012,
+    durationSeconds: 240,
+    isSingle: true,
+    genres: ["Indie Pop", "Alternative Rock"]
+  }
+];
+
+const ofMonstersAndMenSongs = [
+  {
+    artist: "Of Monsters and Men",
+    title: "Little Talks",
+    album: "My Head Is an Animal",
+    releaseYear: 2011,
+    durationSeconds: 266,
+    isSingle: true,
+    genres: ["Indie Folk", "Indie Pop"]
+  },
+  {
+    artist: "Of Monsters and Men",
+    title: "Mountain Sound",
+    album: "My Head Is an Animal",
+    releaseYear: 2012,
+    durationSeconds: 211,
+    isSingle: true,
+    genres: ["Indie Folk", "Folk Rock"]
+  },
+  {
+    artist: "Of Monsters and Men",
+    title: "Dirty Paws",
+    album: "My Head Is an Animal",
+    releaseYear: 2013,
+    durationSeconds: 278,
+    isSingle: true,
+    genres: ["Indie Folk", "Indie Rock"]
+  },
+  {
+    artist: "Of Monsters and Men",
+    title: "King and Lionheart",
+    album: "My Head Is an Animal",
+    releaseYear: 2013,
+    durationSeconds: 274,
+    isSingle: true,
+    genres: ["Indie Folk", "Chamber Pop"]
+  },
+  {
+    artist: "Of Monsters and Men",
+    title: "Crystals",
+    album: "Beneath the Skin",
+    releaseYear: 2015,
+    durationSeconds: 242,
+    isSingle: true,
+    genres: ["Indie Rock", "Indie Folk"]
   }
 ];
 
@@ -129,11 +150,11 @@ const formatDuration = (seconds) => {
   return `${mins}:${secs}`
 }
 
-const fileName = (song) => `(${String(song.releaseYear)}) Blue October - ${String(song.title)} (${formatDuration(song.durationSeconds)}) [${String(song.album)}].mp3`
+const fileName = (song) => `(${String(song.releaseYear)}) ${String(song.artist)} - ${String(song.title)} (${formatDuration(song.durationSeconds)}) [${String(song.album)}].mp3`
 
 const buildFileContents = (song) => {
   return [
-    `Blue October - ${song.title}`,
+    `${song.artist} - ${song.title}`,
     `Album:     ${song.album} (${song.releaseYear})`,
     `Duration:  ${formatDuration(song.durationSeconds)}`,
     `Genres:    ${song.genres.join(", ")}`,
@@ -146,15 +167,15 @@ const randomDelay = (min = 200, max = 800) => {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-for (const song of blueOctoberSongs.toSorted((a, b) => a.releaseYear - b.releaseYear)) {
+for (const song of [...blueOctoberSongs, ...imagineDragonsSongs, ...ofMonstersAndMenSongs].toSorted((a, b) => a.releaseYear - b.releaseYear)) {
   const name = fileName(song)
   try {
     process.stdout.write(`⏳ Writing Song: ${name}...`)
     await randomDelay(200, 800)
     await writeFile(name, buildFileContents(song))
-    process.stdout.write(`\r\x1b[2K✅ Writing Song: ${name} Success\n`)
+    process.stdout.write(`\r\x1b[2K ✅ Writing Song: ${name} Success\n`)
   } catch (error) {
-    process.stdout.write(`\r\x1b[2K❌ Writing Song: ${name} Failed\n`)
+    process.stdout.write(`\r\x1b[2K ❌ Writing Song: ${name} Failed\n`)
     console.error(error)
   }
 }
