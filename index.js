@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises"
 
-const blueOctoberSongs = [
+const songs = [
   {
     artist: "Blue October",
     title: "Hate Me",
@@ -45,10 +45,7 @@ const blueOctoberSongs = [
     durationSeconds: 247,
     isSingle: true,
     genres: ["Alternative Rock", "Pop Rock"]
-  }
-];
-
-const imagineDragonsSongs = [
+  },
   {
     artist: "Imagine Dragons",
     title: "Radioactive",
@@ -93,10 +90,7 @@ const imagineDragonsSongs = [
     durationSeconds: 240,
     isSingle: true,
     genres: ["Indie Pop", "Alternative Rock"]
-  }
-];
-
-const ofMonstersAndMenSongs = [
+  },
   {
     artist: "Of Monsters and Men",
     title: "Little Talks",
@@ -167,7 +161,7 @@ const randomDelay = (min = 200, max = 800) => {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-for (const song of [...blueOctoberSongs, ...imagineDragonsSongs, ...ofMonstersAndMenSongs].toSorted((a, b) => a.releaseYear - b.releaseYear)) {
+for (const song of songs.toSorted((a, b) => a.releaseYear - b.releaseYear)) {
   const name = fileName(song)
   try {
     process.stdout.write(`⏳ Writing Song: ${name}...`)
