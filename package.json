@@ -1,7 +1,8 @@
 {
   "name": "koda-b11-node1",
+  "type": "module",
   "version": "0.0.1",
-  "description": "A Task implementation program from Koda Tech Academy Training, on usage of NodeJS API",
+  "description": "A Task implementation program from Koda Tech Academy Training, on usage of NodeJS API fto writing  file",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
