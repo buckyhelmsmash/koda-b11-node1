@@ -152,12 +152,10 @@ const formatDuration = (seconds) => {
 };
 
 const fileName = ({ releaseYear, artist, title, durationSeconds, album }) =>
-  [
-    `(${releaseYear})`,
-    `${artist} - ${title}`,
-    `(${formatDuration(durationSeconds)})`,
-    `[${album}].mp3`,
-  ].join(" ");
+  `(${releaseYear}) `
+    .concat(`${artist} - ${title} `)
+    .concat(`(${formatDuration(durationSeconds)}) `)
+    .concat(`[${album}].mp3`);
 
 const buildFileContents = (song) => {
   return [
