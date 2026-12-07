@@ -151,8 +151,13 @@ const formatDuration = (seconds) => {
   return `${mins}:${secs}`;
 };
 
-const fileName = (song) =>
-  `(${String(song.releaseYear)}) ${String(song.artist)} - ${String(song.title)} (${formatDuration(song.durationSeconds)}) [${String(song.album)}].mp3`;
+const fileName = ({ releaseYear, artist, title, durationSeconds, album }) =>
+  [
+    `(${releaseYear})`,
+    `${artist} - ${title}`,
+    `(${formatDuration(durationSeconds)})`,
+    `[${album}].mp3`,
+  ].join(" ");
 
 const buildFileContents = (song) => {
   return [
@@ -189,14 +194,3 @@ for (const song of [
     console.error(error);
   }
 }
-
-// const writeSong = async (song) => {
-//   const fileName = `Blue October - ${song.title}.mp3`
-//   try {
-//     await writeFile(fileName, fileName)
-//   } catch (e) {
-//     console.log(`Error while writing ${fileName}`, e)
-//   }
-// }
-
-// blueOctoberSongs.forEach((song) =>  writeSong(song))
