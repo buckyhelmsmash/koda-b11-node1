@@ -5,6 +5,7 @@
   "description": "A Task implementation program from Koda Tech Academy Training, on usage of NodeJS API fto writing  file",
   "main": "index.js",
   "scripts": {
+    "start": "node index",
     "lint": "npx eslint",
     "lint:fix": "npx eslint --fix"
   },
